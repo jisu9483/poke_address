@@ -1,0 +1,7 @@
+콕찍이 함께 배포하는 외부 구성 요소
+
+- 글자 인식 모델 (models/det.onnx, models/rec_ko.onnx, models/dict_ko.txt)
+  PaddleOCR PP-OCRv4 검출 모델, PP-OCRv5 한국어 인식 모델을 ONNX로 바꾼 것. Apache License 2.0.
+  https://github.com/PaddlePaddle/PaddleOCR
+- ONNX Runtime Web (vendor/) MIT License. https://github.com/microsoft/onnxruntime
+- Jua 글꼴 (fonts/jua-subset.woff2) SIL Open Font License 1.1. fonts/Jua-OFL.txt 참고.

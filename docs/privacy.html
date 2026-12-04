@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콕찍 - 개인정보처리방침</title>
+<meta name="theme-color" content="#FF9838">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="doc">
+  <a class="back" href="./">← 콕찍으로 돌아가기</a>
+  <h1>개인정보처리방침</h1>
+  <p>콕찍은 종이에 적힌 계좌번호를 카메라로 읽어 복사하고 은행 앱을 열어 주는 도구입니다. 회원가입과 로그인이 없고, 자체 서버와 데이터베이스를 두지 않습니다. <b>콕찍은 개인정보를 수집하지 않습니다.</b></p>
+
+  <h2>다루는 정보와 처리 방법</h2>
+  <table>
+    <thead><tr><th>정보</th><th>처리</th></tr></thead>
+    <tbody>
+      <tr><th>카메라 화면</th><td>쓰시는 브라우저 안에서만 읽고 버립니다. 저장하지 않고 어디로도 보내지 않습니다.</td></tr>
+      <tr><th>계좌번호, 예금주</th><td>화면 표시와 클립보드 복사에만 씁니다. 저장하지 않고 어디로도 보내지 않습니다.</td></tr>
+      <tr><th>분류, 금액</th><td>받지 않습니다.</td></tr>
+      <tr><th>고른 은행 앱</th><td>쓰시는 브라우저에만 저장합니다. 브라우저의 사이트 데이터를 지우면 함께 지워집니다.</td></tr>
+      <tr><th>위치</th><td>받지 않습니다.</td></tr>
+      <tr><th>개인 식별 정보</th><td>로그인이 없고, 콕찍은 이용자를 구분하는 값을 만들지 않습니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>클립보드 사용</h2>
+  <p>은행 앱 버튼이나 복사 버튼을 누르면 계좌번호를 기기의 클립보드에 복사합니다. 이때 클립보드에 있던 내용은 계좌번호로 바뀝니다. 콕찍은 클립보드의 내용을 읽지 않습니다.</p>
+
+  <h2>브라우저에 저장하는 것</h2>
+  <p>다음 방문을 빠르게 하려고 아래 내용을 쓰시는 브라우저에만 저장합니다. 콕찍 운영자는 이 내용을 볼 수 없습니다.</p>
+  <ul>
+    <li>고른 은행 앱, 방문 횟수, 홈 화면 추가 안내를 보여드렸는지 여부</li>
+    <li>글자 인식에 쓰는 모델 파일 (두 번째 방문부터 다시 내려받지 않기 위해)</li>
+  </ul>
+
+  <h2>광고와 쿠키</h2>
+  <p>송금을 마치고 돌아왔을 때 보이는 화면에는 광고가 있을 수 있습니다. 이 화면의 광고는 광고 사업자의 방침에 따라 쿠키를 쓸 수 있습니다. 광고는 이 화면에만 있고, 스캔 화면과 확인 화면에는 외부 스크립트를 불러오지 않습니다. 광고가 있는 화면에는 계좌번호를 넘기지 않습니다.</p>
+
+  <h2>분석 도구와 오류 기록</h2>
+  <p>방문 분석 도구를 쓰지 않습니다. 오류 기록을 외부로 보내지 않습니다.</p>
+
+  <h2>호스팅</h2>
+  <p>콕찍은 정적 웹 호스팅(GitHub Pages)으로 제공됩니다. 페이지를 여는 과정에서 호스팅 사업자가 접속 주소(IP) 등 접속 기록을 자체 방침에 따라 처리할 수 있습니다.</p>
+
+  <h2>송금에 대한 책임</h2>
+  <p>콕찍은 송금을 대신하지 않습니다. 돈은 항상 이용자의 은행 앱에서 보냅니다. 글자 인식은 틀릴 수 있으므로, 보내기 전에 은행 앱에 표시되는 받는 분 이름을 꼭 확인해 주세요. 보낼지 말지는 이용자가 판단하며, 콕찍은 잘못 보낸 돈에 대해 판단하거나 책임지지 않습니다.</p>
+
+  <h2>문의</h2>
+  <p id="contact-line">문의처는 준비 중입니다.</p>
+
+  <p class="note">시행일: 서비스 공개일부터</p>
+</main>
+<script type="module">
+  import { CONFIG } from './js/config.js';
+  if (CONFIG.CONTACT_URL) {
+    const p = document.getElementById('contact-line');
+    const a = document.createElement('a');
+    a.href = CONFIG.CONTACT_URL;
+    a.textContent = '문의하기';
+    p.textContent = '';
+    p.append(a);
+  }
+</script>
+</body>
+</html>

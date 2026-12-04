@@ -1,0 +1,9 @@
+node_modules/
+tests/.results/
+.DS_Store
+
+# PC에만 두는 자료
+kokjjik-all/
+*.pdf
+/og-image.png
+/콕찍 화면 모음.png

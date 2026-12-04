@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 이 페이지는 계좌번호를 다루므로 바깥 주소로는 아무것도 불러오거나 보내지 못하게 막는다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self'; worker-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>콕찍 - 계좌번호, 치지 말고 콕 찍어요</title>
+<meta name="description" content="종이에 적힌 계좌번호를 비추면 읽어서 복사하고 은행 앱을 열어 줍니다. 설치도 가입도 필요 없어요.">
+<meta name="theme-color" content="#FF9838">
+<link rel="canonical" href="https://[도메인]/">
+
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="콕찍">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="콕찍">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="콕찍 - 계좌번호, 치지 말고 콕 찍어요">
+<meta property="og:description" content="팻말을 비추면 은행 앱이 열려요. 설치도 가입도 필요 없어요.">
+<meta property="og:url" content="https://[도메인]/">
+<meta property="og:image" content="https://[도메인]/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="콕찍. 계좌번호, 치지 말고 콕 찍어요.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="콕찍 - 계좌번호, 치지 말고 콕 찍어요">
+<meta name="twitter:description" content="팻말을 비추면 은행 앱이 열려요. 설치도 가입도 필요 없어요.">
+<meta name="twitter:image" content="https://[도메인]/og-image.png">
+
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="fish" viewBox="28 26 110 72" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 62c0-20 26-30 48-28 16 1 26 11 30 21l18-15v44l-18-15c-4 10-14 20-30 21-22 2-48-8-48-28z" fill="#FF9838"></path>
+    <circle cx="54" cy="56" r="4" fill="#222733"></circle>
+    <path d="M41 67q6 4 12 0" stroke="#222733" stroke-width="3"></path>
+    <path d="M72 46q9 16 0 32" stroke="#FFFFFF" stroke-width="3" opacity="0.85"></path>
+    <path d="M86 45q9 17 0 34" stroke="#FFFFFF" stroke-width="3" opacity="0.85"></path>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="#222733" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+  </symbol>
+</svg>
+
+<!-- 1. 첫 화면 -->
+<main class="screen" id="view-first">
+  <div class="brand">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="15" fill="#FF9838"></rect><g stroke="#222733" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 25v-4a6 6 0 0 1 6-6h4"></path><path d="M39 15h4a6 6 0 0 1 6 6v4"></path><path d="M49 39v4a6 6 0 0 1-6 6h-4"></path><path d="M25 49h-4a6 6 0 0 1-6-6v-4"></path></g><circle cx="32" cy="32" r="7.5" fill="#222733"></circle></svg>콕찍
+  </div>
+  <div class="hero">
+    <div class="circle">
+      <svg role="img" aria-label="스캔 틀 안의 붕어빵" width="168" height="124" viewBox="0 0 168 124" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 30V18a12 12 0 0 1 12-12h12" stroke="#222733" stroke-width="4"></path>
+        <path d="M138 6h12a12 12 0 0 1 12 12v12" stroke="#222733" stroke-width="4"></path>
+        <path d="M162 94v12a12 12 0 0 1-12 12h-12" stroke="#222733" stroke-width="4"></path>
+        <path d="M30 118H18a12 12 0 0 1-12-12V94" stroke="#222733" stroke-width="4"></path>
+        <path d="M34 62c0-20 26-30 48-28 16 1 26 11 30 21l18-15v44l-18-15c-4 10-14 20-30 21-22 2-48-8-48-28z" fill="#FF9838"></path>
+        <circle cx="54" cy="56" r="4" fill="#222733"></circle>
+        <path d="M41 67q6 4 12 0" stroke="#222733" stroke-width="3"></path>
+        <path d="M72 46q9 16 0 32" stroke="#FFFFFF" stroke-width="3" opacity="0.85"></path>
+        <path d="M86 45q9 17 0 34" stroke="#FFFFFF" stroke-width="3" opacity="0.85"></path>
+      </svg>
+    </div>
+    <div>
+      <h1>계좌번호,<br>치지 말고 콕 찍어요</h1>
+      <p>팻말을 비추기만 하면 은행 앱이 열려요</p>
+    </div>
+  </div>
+  <div class="first-bottom">
+    <div class="hint" id="a2hs" hidden>
+      <span id="a2hs-text">홈 화면에 추가해 두면 다음에 바로 열 수 있어요.</span>
+      <button type="button" id="a2hs-close">닫기</button>
+    </div>
+    <button type="button" class="btn-primary" id="btn-start">입금하기</button>
+    <p>설치도 가입도 필요 없어요</p>
+    <p id="official" hidden>공식 주소: <b id="official-url"></b></p>
+    <div class="foot-links">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="#" id="link-contact" hidden>문의</a>
+    </div>
+  </div>
+</main>
+
+<!-- 2. 스캔 화면 -->
+<main class="screen" id="view-scan" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <div id="guide" aria-hidden="true"></div>
+  <div class="scan-top">
+    <button type="button" class="round" id="btn-scan-close" aria-label="닫기">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+    </button>
+    <button type="button" class="round" id="btn-torch" aria-label="손전등" aria-pressed="false" hidden>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v3l-2 4v10h-4V10L8 6z"></path><path d="M12 13v2"></path></svg>
+    </button>
+  </div>
+  <p class="scan-prompt" id="scan-prompt">팻말을 네모 안에<br>쏙 맞춰 주세요</p>
+  <div class="scan-panel">
+    <div class="scan-status">
+      <span id="scan-status" role="status" aria-live="polite">팻말을 찾고 있어요</span>
+      <span class="dots" id="scan-dots" aria-hidden="true"><i></i><i></i></span>
+    </div>
+    <div class="scan-read" id="scan-read"></div>
+    <button type="button" class="btn-link" id="btn-scan-manual">직접 입력할게요</button>
+  </div>
+</main>
+
+<!-- 3. 확인 화면 -->
+<main class="screen" id="view-confirm" hidden>
+  <h1 class="title" id="confirm-title">이 계좌가 맞나요?</h1>
+  <div class="cands" id="confirm-cands" hidden></div>
+  <div class="card">
+    <div class="card-head">
+      <span class="bank-name" id="confirm-bank"></span>
+      <button type="button" class="btn-link" id="btn-edit">고치기</button>
+    </div>
+    <div class="account" id="confirm-account"></div>
+    <div class="holder" id="confirm-holder" hidden></div>
+  </div>
+  <p class="warn" id="confirm-warn" hidden></p>
+  <p class="note">가끔 틀리게 읽을 수 있어요.<br>은행 앱에서 받는 분 이름을 꼭 확인해 주세요.</p>
+  <div class="bottom">
+    <button type="button" class="btn-primary" id="btn-send"></button>
+    <button type="button" class="btn-secondary" id="btn-other-app">다른 은행 앱 고르기</button>
+    <button type="button" class="btn-link" id="btn-copy-only">계좌번호만 복사할게요</button>
+  </div>
+</main>
+
+<!-- 4. 은행 앱 고르기 -->
+<main class="screen" id="view-bank" hidden>
+  <div class="stack">
+    <h1 class="title">어느 앱으로 보낼까요?</h1>
+    <p class="lead">한 번 고르면 다음부터는 기억해요</p>
+  </div>
+  <input type="search" class="search" id="bank-search" aria-label="은행 이름 검색" placeholder="은행 이름 검색" autocomplete="off">
+  <div class="stack" id="bank-popular-wrap">
+    <div class="section-label">많이 쓰는 앱</div>
+    <div class="app-grid" id="bank-popular"></div>
+  </div>
+  <div class="stack">
+    <div class="section-label" id="bank-others-label">다른 은행</div>
+    <div class="list" id="bank-others"></div>
+    <p class="note" id="bank-empty" hidden>찾는 은행이 없어요. 계좌번호만 복사해서 쓰실 수 있어요.</p>
+  </div>
+  <div class="bottom">
+    <button type="button" class="btn-link" id="btn-bank-copy">목록에 없어요. 계좌번호만 복사할게요</button>
+  </div>
+</main>
+
+<!-- 직접 입력 -->
+<main class="screen" id="view-manual" hidden>
+  <div class="stack">
+    <h1 class="title">직접 입력할게요</h1>
+    <p class="lead" id="manual-lead">은행과 계좌번호를 알려 주세요.</p>
+  </div>
+  <label class="label">은행
+    <select class="field" id="manual-bank"><option value="">은행 고르기 (몰라도 돼요)</option></select>
+  </label>
+  <label class="label">계좌번호
+    <input type="text" class="field" id="manual-account" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="숫자만 입력해 주세요">
+  </label>
+  <p class="error" id="manual-error" role="alert" hidden></p>
+  <div class="bottom">
+    <button type="button" class="btn-primary" id="btn-manual-next">다음</button>
+    <button type="button" class="btn-link" id="btn-manual-scan">다시 스캔할게요</button>
+  </div>
+</main>
+
+<!-- 복사 완료 안내 -->
+<main class="screen" id="view-copied" hidden>
+  <div class="circle small"><svg aria-hidden="true" width="34" height="34"><use href="#check"></use></svg></div>
+  <div class="stack">
+    <h1 class="title" id="copied-title">계좌번호를 복사했어요</h1>
+    <p class="lead" id="copied-lead">은행 앱을 열고, 받는 계좌 칸에 붙여넣어 주세요. 복사가 안 됐다면 아래 번호를 길게 눌러 복사할 수 있어요.</p>
+  </div>
+  <div class="card">
+    <span class="bank-name" id="copied-bank"></span>
+    <div class="account" id="copied-account"></div>
+  </div>
+  <p class="lead">은행 앱에서 받는 분 이름을 꼭 확인해 주세요.</p>
+  <div class="bottom">
+    <button type="button" class="btn-secondary" id="btn-recopy">다시 복사하기</button>
+    <button type="button" class="btn-link" id="btn-copied-other">다른 은행 앱 고르기</button>
+  </div>
+</main>
+
+<!-- 인식 모델을 내려받는 중 -->
+<main class="screen" id="view-loading" hidden>
+  <div class="circle"><svg aria-hidden="true" width="84" height="56"><use href="#fish"></use></svg></div>
+  <div class="stack">
+    <h1 class="title" id="loading-title">스캔을 준비하고 있어요</h1>
+    <p class="lead" id="loading-lead">처음 한 번만 받아요. 다음부터는 바로 열려요.</p>
+  </div>
+  <div class="progress" id="loading-bar" role="progressbar" aria-label="준비 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loading-fill"></i></div>
+  <p class="note" id="loading-percent">0% 준비됐어요</p>
+  <div class="bottom">
+    <button type="button" class="btn-primary" id="btn-loading-retry" hidden>다시 받기</button>
+    <button type="button" class="btn-link" id="btn-loading-manual">기다리지 않고 직접 입력할게요</button>
+  </div>
+</main>
+
+<!-- 카메라를 쓸 수 없음 -->
+<main class="screen" id="view-permission" hidden>
+  <div class="circle"><svg aria-hidden="true" width="84" height="56"><use href="#fish"></use></svg></div>
+  <div class="stack">
+    <h1 class="title">카메라를 쓸 수 없어요</h1>
+    <p class="lead" id="permission-lead">카메라 권한이 꺼져 있어요. 권한을 허용하면 팻말을 바로 읽을 수 있어요.</p>
+  </div>
+  <div class="card-gray" id="permission-how">
+    <strong>권한을 켜는 방법</strong>
+    <span id="permission-how-text">브라우저 주소창의 사이트 설정에서 카메라를 "허용"으로 바꿔 주세요.</span>
+  </div>
+  <div class="bottom">
+    <button type="button" class="btn-primary" id="btn-permission-retry">다시 시도하기</button>
+    <button type="button" class="btn-secondary" id="btn-permission-manual">직접 입력할게요</button>
+  </div>
+</main>
+
+<!-- 메신저 인앱 브라우저로 열림 -->
+<main class="screen" id="view-inapp" hidden>
+  <div class="circle"><svg aria-hidden="true" width="84" height="56"><use href="#fish"></use></svg></div>
+  <div class="stack">
+    <h1 class="title">기본 브라우저에서<br>열어 주세요</h1>
+    <p class="lead">지금 화면에서는 카메라를 쓸 수 없어요. 사파리나 크롬에서 열면 바로 쓸 수 있어요.</p>
+  </div>
+  <div class="card-gray">
+    <strong>버튼이 안 눌리면</strong>
+    <span id="inapp-how">화면의 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.</span>
+  </div>
+  <div class="bottom">
+    <button type="button" class="btn-primary" id="btn-inapp-open">브라우저로 열기</button>
+    <button type="button" class="btn-secondary" id="btn-inapp-copy">링크 복사</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript><p class="doc">콕찍은 자바스크립트를 켜야 쓸 수 있어요.</p></noscript>
+</body>
+</html>

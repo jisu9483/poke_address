@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>콕찍 - 잘 보내셨나요?</title>
+<meta name="theme-color" content="#FF9838">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/return.js"></script>
+</head>
+<body>
+<!-- 복귀 화면. 광고와 후원은 이 페이지에만 둔다. 이 페이지는 계좌번호를 받지도 읽지도 않는다. -->
+<main class="screen">
+  <div class="return-head">
+    <div class="circle small">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222733" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </div>
+    <div>
+      <h1 class="title">잘 보내셨나요?</h1>
+      <p>다음에도 콕 찍어 주세요</p>
+    </div>
+  </div>
+  <a class="btn-primary" id="btn-rescan" href="./#scan" role="button">다시 스캔하기</a>
+  <div class="row">
+    <button type="button" class="btn-secondary" id="btn-share">친구에게 알려주기</button>
+    <button type="button" class="btn-secondary" id="btn-copy-link">링크 복사</button>
+  </div>
+  <div class="bottom center">
+    <!-- 광고 수단이 정해지면 이 칸 안에 광고 코드를 넣는다 (다른 페이지에는 넣지 않는다) -->
+    <div class="ad-slot" id="ad-slot" hidden></div>
+    <a href="#" id="link-donate" hidden>콕찍 응원하기</a>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
