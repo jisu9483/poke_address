@@ -1,7 +1,7 @@
 // 배포 전에 정할 값과 동작 기준을 한곳에 모았다.
 export const CONFIG = {
   // --- 아직 정해지지 않은 값 (비워 두면 해당 요소를 화면에서 숨긴다) ---
-  SITE_URL: '',      // 공식 주소. 예: 'https://example.kr/'  (tools/set-domain.mjs가 채운다)
+  SITE_URL: 'https://jisu9483.github.io/poke_address/',      // 공식 주소. 예: 'https://example.kr/'  (tools/set-domain.mjs가 채운다)
   CONTACT_URL: '',   // 문의 링크. 예: 'mailto:...' 또는 문의 양식 주소
   DONATE_URL: '',    // 후원 링크 (복귀 화면)
 
@@ -24,5 +24,5 @@ export const CONFIG = {
     { key: 'rec', url: 'models/rec_ko.onnx', size: 13401252 },
     { key: 'dict', url: 'models/dict_ko.txt', size: 47451 },
   ],
-  DOWNLOAD_MB: 22,                // 안내 문구에 쓰는 실제 전송량 (wasm은 압축되어 전송)
+  DOWNLOAD_MB: 17,                // 안내 문구에 쓰는 실제 전송량 (GitHub Pages가 압축해 보낸 크기를 잰 값)
 };

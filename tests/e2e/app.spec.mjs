@@ -1,7 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { CONFIG } from '../../docs/js/config.js';
 import { prepare, UA, SIGN, navs, clipboard, expectView, leave, comeBack, scanToConfirm } from './helpers.mjs';
 
 const ACC = '3021234567891';
+// 공유·인앱 전환에 쓰는 주소: 설정된 공식 주소가 있으면 그것, 없으면 지금 열린 주소
+const SITE = CONFIG.SITE_URL || 'http://localhost:4173/';
+const SITE_U = new URL(SITE);
 
 test.describe('안드로이드 기본 흐름', () => {
   test.use({ userAgent: UA.android });
@@ -715,9 +719,9 @@ test.describe('저장소가 막힌 경우', () => {
 
 test.describe('인앱 브라우저', () => {
   for (const [name, ua, expected] of [
-    ['카카오톡 안드로이드', UA.kakaoAndroid, 'kakaotalk://web/openExternal?url=http%3A%2F%2Flocalhost%3A4173%2F'],
-    ['카카오톡 아이폰', UA.kakaoIos, 'kakaotalk://web/openExternal?url=http%3A%2F%2Flocalhost%3A4173%2F'],
-    ['네이버 안드로이드', UA.naverAndroid, 'intent://localhost:4173/#Intent;scheme=http;package=com.android.chrome;end'],
+    ['카카오톡 안드로이드', UA.kakaoAndroid, 'kakaotalk://web/openExternal?url=' + encodeURIComponent(SITE)],
+    ['카카오톡 아이폰', UA.kakaoIos, 'kakaotalk://web/openExternal?url=' + encodeURIComponent(SITE)],
+    ['네이버 안드로이드', UA.naverAndroid, `intent://${SITE_U.host}${SITE_U.pathname}#Intent;scheme=${SITE_U.protocol.replace(':', '')};package=com.android.chrome;end`],
   ]) {
     test(`${name}: 안내 화면을 보여주고 기본 브라우저로 열기를 시도한다`, async ({ browser }) => {
       const context = await browser.newContext({ userAgent: ua, viewport: { width: 390, height: 844 } });
@@ -741,19 +745,23 @@ test.describe('인앱 브라우저', () => {
     });
   }
 
-  test('열 방법이 없는 인앱 브라우저에서는 메뉴 안내와 링크 복사', async ({ browser }) => {
+  test('아이폰 인스타그램: 사파리로 넘기는 주소를 쓰고, 메뉴 안내와 링크 복사도 된다', async ({ browser }) => {
     const context = await browser.newContext({ userAgent: UA.instagramIos, viewport: { width: 390, height: 844 }, permissions: ['clipboard-read', 'clipboard-write'] });
     const page = await context.newPage();
     await prepare(page);
     await page.goto('/#scan');
     await expectView(page, 'inapp');
     await expect(page.locator('#inapp-how')).toContainText('외부 브라우저에서 열기');
+    // 사파리로 넘기는 주소는 https 주소에서만 만들 수 있다
+    const expected = SITE_U.protocol === 'https:' ? ['x-safari-' + SITE] : [];
+    expect(await navs(page)).toEqual(expected);
     await page.locator('#btn-inapp-open').click();
-    await expect(page.locator('#toast')).toBeVisible();
+    if (expected.length) expect(await navs(page)).toEqual([...expected, ...expected]);
+    else await expect(page.locator('#toast')).toBeVisible();
     await page.locator('#btn-inapp-copy').click();
     await expect(page.locator('#toast')).toHaveText('링크를 복사했어요');
-    expect(await clipboard(page)).toBe('http://localhost:4173/');
-    // 인앱에서는 뒤로·앞으로 가도 다른 화면이 나오지 않는다
+    expect(await clipboard(page)).toBe(SITE);
+    // 인앱에서는 카메라를 켜지 않는다
     expect(await page.evaluate(() => window.__streams)).toBe(0);
     await context.close();
   });
@@ -801,9 +809,9 @@ test.describe('다시 찾아오는 길', () => {
     await page.goto('/return.html');
     await page.locator('#btn-copy-link').click();
     await expect(page.locator('#toast')).toHaveText('링크를 복사했어요');
-    expect(await clipboard(page)).toBe('http://localhost:4173/');
+    expect(await clipboard(page)).toBe(SITE);
     await page.locator('#btn-share').click();
-    expect(await page.evaluate(() => window.__shared)).toEqual([{ title: '콕찍', text: '계좌번호, 치지 말고 콕 찍어요', url: 'http://localhost:4173/' }]);
+    expect(await page.evaluate(() => window.__shared)).toEqual([{ title: '콕찍', text: '계좌번호, 치지 말고 콕 찍어요', url: SITE }]);
     // 정해지지 않은 광고·후원 자리는 숨긴다
     await expect(page.locator('#ad-slot')).toBeHidden();
     await expect(page.locator('#link-donate')).toBeHidden();
